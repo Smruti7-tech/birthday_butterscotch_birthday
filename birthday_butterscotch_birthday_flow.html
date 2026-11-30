@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Butterscotch ♡</title>
+<style>
+:root{--ink:#49334b;--pink:#f7c8d8;--cream:#fff8f1;--lilac:#e8dcff;--berry:#b65388}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle at top left,#ffe2ec 0,transparent 38%),radial-gradient(circle at bottom right,#e6ddff 0,transparent 38%),var(--cream)}
+.wrap{width:min(900px,92%);margin:auto;padding:24px 0 44px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.82rem;letter-spacing:.06em}
+.pill{border:1px solid #e9c7d8;background:#fff9fc;padding:8px 13px;border-radius:999px}
+.screen{display:none;text-align:center;padding:36px 12px 26px;animation:fade .6s ease both}
+.screen.active{display:block}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.73rem;color:#a45d83}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.5rem,8vw,5rem);line-height:1.04;margin:16px 0}
+h1 span{color:#c65f91;font-style:italic}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.7rem,5vw,2.5rem);margin:12px 0}
+.subtitle{max-width:560px;margin:0 auto;font-size:1rem;line-height:1.7;color:#725a75}
+.btn{border:0;cursor:pointer;background:#754d78;color:white;padding:14px 23px;border-radius:999px;font-size:1rem;margin:20px 7px 0;box-shadow:0 9px 20px #b89abf40;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px);background:#5f3d63}
+.btn.light{background:#fff;color:#754d78;border:1px solid #d9b7d7;box-shadow:none}
+.btn:focus-visible{outline:3px solid #d77eaa;outline-offset:3px}
+.cake-wrap{position:relative;width:min(310px,85vw);height:245px;margin:22px auto 8px;display:flex;align-items:flex-end;justify-content:center}
+.cake{position:relative;width:220px;height:120px;margin-bottom:8px;border-radius:18px 18px 22px 22px;background:linear-gradient(#ffcee1 0 20%,#f6aeca 20% 100%);box-shadow:inset 0 -12px #e88eb3,0 13px 24px #d99cb855}
+.cake:before{content:"";position:absolute;left:-8px;right:-8px;top:-17px;height:38px;border-radius:50%;background:#fff2f7;border:5px solid #f7b9d0}
+.cake:after{content:"♡  ♡  ♡";position:absolute;left:0;right:0;top:45px;text-align:center;font-size:24px;color:#fff8fc}
+.candle{position:absolute;z-index:2;left:calc(50% - 7px);top:-65px;width:14px;height:55px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 7px,#bba5ee 7px 13px)}
+.flame{position:absolute;left:2px;top:-27px;width:11px;height:21px;border-radius:70% 30% 65% 35%;transform:rotate(45deg);background:linear-gradient(#fff8a6,#ff9b43);box-shadow:0 0 18px #ffb64e;animation:flicker .55s infinite alternate}
+.flame.out{display:none}
+.count{font-family:Georgia,serif;font-size:clamp(3.4rem,12vw,5.5rem);color:#b65388;min-height:90px;margin:4px 0}
+.note{font-size:.85rem;color:#9a7b9a;margin-top:10px}
+.hidden{display:none!important}
+.birthday-title{font-size:clamp(2.7rem,9vw,5.5rem)}
+.card{max-width:680px;margin:18px auto;padding:24px clamp(17px,4vw,36px);background:#ffffffc9;border:1px solid #efd5e3;border-radius:26px;box-shadow:0 18px 45px #b98eb51c}
+.options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.game-box{max-width:700px;margin:20px auto;padding:22px;background:#fffdfbcc;border:1px solid #efd7e7;border-radius:25px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px}
+.stat{background:#fff0f7;border-radius:13px;padding:9px 13px;font-size:.9rem}
+.rain-field{position:relative;height:340px;overflow:hidden;border-radius:20px;background:linear-gradient(135deg,#fff2f8,#f1edff);border:1px dashed #e7bdd5;touch-action:manipulation}
+.falling-heart{position:absolute;top:-55px;border:0;background:transparent;cursor:pointer;font-size:2.1rem;padding:4px;filter:drop-shadow(0 3px 4px #d89abc55);animation:fall linear forwards}
+.falling-heart:active{transform:scale(1.3)}
+.game-message{min-height:28px;color:#a34d82;font-weight:600;margin:12px 0 0}
+.letter{display:none;text-align:left;line-height:1.9;color:#654f68}
+.letter.show{display:block;animation:fade .6s ease both}
+.letter h2{text-align:center;color:#a34d82}
+.letter p{margin:14px 0}
+.sign{text-align:right;font-family:Georgia,serif;font-size:1.2rem;color:#b34e82;margin-top:22px}
+.footer{text-align:center;color:#9a7b9a;font-size:.82rem;padding-top:12px}
+.float{position:fixed;bottom:-30px;pointer-events:none;animation:rise 5s linear forwards;opacity:.75;z-index:5}
+.music-toggle{position:fixed;right:14px;bottom:14px;z-index:8;border:1px solid #e3c4d9;background:#fffafc;color:#754d78;border-radius:999px;padding:10px 14px;cursor:pointer;font-size:.85rem}
+@keyframes fall{to{transform:translateY(410px) rotate(25deg);opacity:.18}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flicker{from{transform:rotate(38deg) scale(.92)}to{transform:rotate(50deg) scale(1.08)}}
+@media(max-width:600px){.wrap{padding-top:16px}.top{font-size:.68rem}.screen{padding-top:30px}.rain-field{height:310px}.cake-wrap{height:225px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span class="pill">a tiny corner of the internet ♡</span><span>made just for you</span></div>
+
+  <section class="screen active" id="intro">
+    <div class="eyebrow">birthday candles are waiting</div>
+    <h1>Make a wish,<br><span>my butterscotch</span> ♡</h1>
+    <p class="subtitle">Your birthday surprise starts with a tiny birthday cake. Ready to blow your candle?</p>
+    <div class="cake-wrap">
+      <div class="cake"><div class="candle"><div class="flame" id="flame"></div></div></div>
+    </div>
+    <div class="count" id="count">3</div>
+    <p class="subtitle" id="countText">Take a deep breath…</p>
+    <button class="btn" id="blowBtn">Blow the candle! 🌬️</button>
+    <p class="note">Make your wish first, birthday boy ✨</p>
+  </section>
+
+  <section class="screen" id="birthday">
+    <div class="eyebrow">and just like that…</div>
+    <h1 class="birthday-title">Happy birthday<br><span>to my love</span> ♡</h1>
+    <p class="subtitle">My 19-year-old butterscotch! I hope your day is as lovely as the smile you give me.</p>
+    <div style="font-size:3rem;margin:22px">🎂 ✨ 🎈</div>
+    <p class="subtitle">A little birthday tune is playing for you…</p>
+    <button class="btn" id="continueBtn">Now, let's play a game! 🎮</button>
+  </section>
+
+  <section class="screen" id="ready">
+    <div class="eyebrow">first, a tiny question</div>
+    <h1>Let's play a game<br><span>to reach your surprise!</span></h1>
+    <p class="subtitle">Are you ready, my love?</p>
+    <div class="options" id="readyOptions">
+      <button class="btn" id="yesBtn">YESSS 💗</button>
+      <button class="btn light" id="noBtn">No 🙃</button>
+    </div>
+    <p class="game-message" id="noMessage"></p>
+  </section>
+
+  <section class="screen" id="game">
+    <div class="eyebrow">birthday challenge</div>
+    <h2>Catch 5 hearts for your surprise! 💗</h2>
+    <p class="subtitle">19 hearts are falling for your 19th birthday—but you only need to catch 5. Quick, birthday boy!</p>
+    <div class="game-box">
+      <div class="stats"><span class="stat">Caught: <strong id="caught">0</strong>/5</span><span class="stat">Fallen: <strong id="fallen">0</strong>/19</span></div>
+      <div class="rain-field" id="rainField" aria-label="Catch the falling hearts"></div>
+      <p class="game-message" id="gameMessage">Tap a heart before it falls away!</p>
+    </div>
+  </section>
+
+  <section class="screen" id="surprise">
+    <div class="eyebrow">you did it, birthday boy</div>
+    <h1><span>Let's get a surprise,</span><br>my love ♡</h1>
+    <p class="subtitle">You caught the hearts! Now open the last little surprise.</p>
+    <button class="btn" id="openLetter">Open your surprise 💌</button>
+    <article class="card letter" id="letter">
+      <h2>To my butterscotch,</h2>
+      <p>Happy birthday, my lovee. 🤍</p>
+      <p>I wish I could put everything I want to tell you into one perfect message, but honestly, I don't even know where to start. There are so many little things I want you to know, and I hope you can feel them even when I can't find the right words.</p>
+      <p>You have this way of making me smile without even trying. I love our silly conversations, the teasing, the random bakchodi, and how we can just talk and be ourselves. Somehow, even a normal day feels a little brighter when I get to talk to you.</p>
+      <p>For your 19th birthday, I wish you good health, peace of mind, happiness, and so much success in everything you're working towards. I hope your efforts pay off, your dreams keep getting closer, and you always remember to take care of yourself while chasing them. I'm cheering for you, always.</p>
+      <p>I really hope we get to meet soon and make memories beyond our screens. Until then, I'll keep sending you my silly messages, missing you a little extra, and finding tiny ways to make you feel loved.</p>
+      <p>Thank you for being someone who makes me feel comfortable, for making me laugh, and for bringing such sweet little moments into my life. I don't need today to be perfect—I just hope you feel loved, appreciated, and genuinely happy.</p>
+      <p>Make a wish, enjoy your day, and please smile a lot today. You deserve all the good things, my birthday boy. 🥹</p>
+      <div class="sign">I love youuu,<br>your silly girl ♡</div>
+    </article>
+  </section>
+
+  <div class="footer">a little surprise, made with lots of love ✧</div>
+</main>
+<button class="music-toggle hidden" id="musicToggle">♫ Music: on</button>
+<script>
+const screens = ["intro","birthday","ready","game","surprise"].map(id=>document.getElementById(id));
+function showScreen(id){screens.forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"});}
+const countEl=document.getElementById("count"), countText=document.getElementById("countText");
+const blowBtn=document.getElementById("blowBtn"), flame=document.getElementById("flame");
+let musicOn=true, audioCtx=null, melodyTimer=null;
+function playTune(){
+  try{
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext)return;
+    audioCtx=audioCtx||new AudioContext();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    // A tiny original, gentle birthday chime (not a recording).
+    const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];
+    let i=0;
+    function note(){
+      if(!musicOn||!audioCtx)return;
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type="sine";osc.frequency.value=notes[i%notes.length];
+      gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.04);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.48);
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start();osc.stop(audioCtx.currentTime+.5);i++;
+    }
+    note();melodyTimer=setInterval(note,520);
+  }catch(e){}
+}
+blowBtn.addEventListener("click",()=>{
+  blowBtn.disabled=true;blowBtn.textContent="Make your wish… ✨";
+  let n=3;countEl.textContent=n;
+  const timer=setInterval(()=>{
+    n--;
+    if(n>0){countEl.textContent=n;}
+    else{
+      clearInterval(timer);countEl.textContent="💨";
+      countText.textContent="Candle blown! Your wish is on its way…";
+      flame.classList.add("out");
+      blowBtn.classList.add("hidden");
+      setTimeout(()=>{showScreen("birthday");playTune();document.getElementById("musicToggle").classList.remove("hidden");},850);
+    }
+  },850);
+});
+document.getElementById("musicToggle").addEventListener("click",()=>{
+  musicOn=!musicOn;document.getElementById("musicToggle").textContent=musicOn?"♫ Music: on":"♫ Music: off";
+  if(!musicOn){clearInterval(melodyTimer);if(audioCtx)audioCtx.suspend();}
+  else if(audioCtx){audioCtx.resume();playTune();}
+});
+document.getElementById("continueBtn").addEventListener("click",()=>showScreen("ready"));
+let noCount=0;
+const noBtn=document.getElementById("noBtn"), yesBtn=document.getElementById("yesBtn"), noMessage=document.getElementById("noMessage"), readyOptions=document.getElementById("readyOptions");
+noBtn.addEventListener("click",()=>{
+  noCount++;
+  if(noCount===1){noMessage.textContent="U can't, silly boy 😌";noBtn.textContent="No 🙄";yesBtn.textContent="Yes 💗";}
+  else{noMessage.textContent="Babyyy clickkk yesssssss 😭";readyOptions.innerHTML='<button class="btn" id="yesA">YESSS 💗</button><button class="btn" id="yesB">YES, LET’S PLAY!! 🎮</button>';document.getElementById("yesA").addEventListener("click",startGame);document.getElementById("yesB").addEventListener("click",startGame);}
+});
+yesBtn.addEventListener("click",startGame);
+const rainField=document.getElementById("rainField"),caughtEl=document.getElementById("caught"),fallenEl=document.getElementById("fallen"),gameMessage=document.getElementById("gameMessage");
+let caught=0,spawned=0,gameRunning=false,heartTimers=[];
+function startGame(){
+  showScreen("game");caught=0;spawned=0;gameRunning=true;heartTimers.forEach(clearTimeout);heartTimers=[];
+  caughtEl.textContent="0";fallenEl.textContent="0";gameMessage.textContent="Catch them fast, birthday boy! 💞";rainField.innerHTML="";
+  // 19 hearts for his 19th birthday, falling quickly one after another.
+  for(let i=0;i<19;i++){const t=setTimeout(()=>spawnHeart(),i*320);heartTimers.push(t);}
+}
+function spawnHeart(){
+  if(!gameRunning)return;spawned++;fallenEl.textContent=spawned;
+  const heart=document.createElement("button");heart.className="falling-heart";heart.type="button";
+  heart.textContent=["💗","💖","💕","♡"][Math.floor(Math.random()*4)];heart.setAttribute("aria-label","Catch a heart");
+  const x=Math.random()*Math.max(0,rainField.clientWidth-48);heart.style.left=x+"px";
+  const duration=1.65+Math.random()*.45;heart.style.animationDuration=duration+"s";
+  let caughtThis=false;
+  heart.addEventListener("click",()=>{
+    if(!gameRunning||caughtThis)return;caughtThis=true;caught++;caughtEl.textContent=caught;heart.remove();
+    gameMessage.textContent=["Awww, nice catch!","That's one from me 💗","Quick quick, my love!","You're too good!"][Math.floor(Math.random()*4)];
+    if(caught>=5){gameRunning=false;heartTimers.forEach(clearTimeout);rainField.innerHTML="✨ 💗 ✨";gameMessage.textContent="You caught my heart too, silly boy! 🥹";setTimeout(()=>showScreen("surprise"),1300);}
+  });
+  heart.addEventListener("animationend",()=>{heart.remove();if(gameRunning&&spawned===19&&rainField.children.length===0){gameRunning=false;gameMessage.textContent="A little more speed, birthday boy! Tap to try again.";const retry=document.createElement("button");retry.className="btn";retry.textContent="Try again 💗";retry.addEventListener("click",startGame);rainField.appendChild(retry);}});
+  rainField.appendChild(heart);
+}
+document.getElementById("openLetter").addEventListener("click",()=>{
+  document.getElementById("letter").classList.add("show");
+  document.getElementById("openLetter").textContent="My message for you 🤍";
+  document.getElementById("letter").scrollIntoView({behavior:"smooth",block:"center"});
+  for(let i=0;i<16;i++)setTimeout(()=>{const f=document.createElement("span");f.className="float";f.textContent=["♡","💗","✨"][Math.floor(Math.random()*3)];f.style.left=Math.random()*100+"vw";f.style.fontSize=(18+Math.random()*22)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),5500);},i*100);
+});
+</script>
+</body>
+</html>
